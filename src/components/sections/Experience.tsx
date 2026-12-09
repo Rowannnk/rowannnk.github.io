@@ -13,7 +13,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const experiences = [
+export const experiences = [
   {
     type: "SOFTWARE ENGINEERING",
     title: "Full-Stack Developer",

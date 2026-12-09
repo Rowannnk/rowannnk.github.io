@@ -16,6 +16,7 @@ import ProjectsPage from "@/pages/ProjectsPage";
 import ExperiencePage from "@/pages/ExperiencePage";
 import ExperienceTeaser from "@/components/sections/ExperienceTeaser";
 import ProjectDetailPage from "@/pages/ProjectDetailPage";
+import PortfolioTerminal from "@/components/ui/PortfolioTerminal";
 
 function HomePage() {
   return (
@@ -76,6 +77,7 @@ function App() {
       </Routes>
 
       <Footer />
+      <PortfolioTerminal />
     </SmoothScroll>
   );
 }

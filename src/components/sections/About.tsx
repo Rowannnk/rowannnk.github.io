@@ -23,7 +23,7 @@ const highlights = [
   },
 ];
 
-const education = [
+export const education = [
   {
     number: "01",
     university: "University of Information Technology (UIT)",

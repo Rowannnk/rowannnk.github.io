@@ -2,7 +2,7 @@ import { Code2, Server, Database, Wrench, Layers3, Cloud } from "lucide-react";
 import useGsapReveal from "@/hooks/useGsapReveal";
 import ScrollTextReveal from "@/components/animations/ScrollTextReveal";
 
-const skillGroups = [
+export const skillGroups = [
   {
     title: "Frontend Development",
     subtitle: "Web & mobile interfaces",
