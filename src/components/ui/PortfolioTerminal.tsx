@@ -18,7 +18,7 @@ interface TerminalEntry {
 }
 
 function getCommandOutput(command: string): string[] {
-  switch (command.toLowerCase()) {
+  switch (command.trim().toLowerCase()) {
     case "help":
       return [
         "Available commands:",
@@ -138,7 +138,7 @@ function PortfolioTerminal() {
   const [historyIndex, setHistoryIndex] = useState(-1);
 
   const inputRef = useRef<HTMLInputElement>(null);
-  const outputEndRef = useRef<HTMLDivElement>(null);
+  const outputRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -146,8 +146,16 @@ function PortfolioTerminal() {
     }
   }, [isOpen]);
 
+  // Scroll only the terminal output, never the main webpage.
   useEffect(() => {
-    outputEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const output = outputRef.current;
+
+    if (output) {
+      output.scrollTo({
+        top: output.scrollHeight,
+        behavior: "smooth",
+      });
+    }
   }, [entries]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -204,67 +212,94 @@ function PortfolioTerminal() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[100] sm:bottom-7 sm:right-7">
+    <div className="fixed bottom-4 right-3 z-[100] max-w-[calc(100vw-1.5rem)] sm:bottom-7 sm:right-7">
       {!isOpen ? (
         <button
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open portfolio terminal"
-          className="flex h-14 items-center gap-3 border-2 border-[#111827] bg-[#FFD600] px-5 text-[#111827] shadow-[4px_4px_0px_#111827] transition-all hover:-translate-y-1 hover:shadow-[5px_5px_0px_#111827]"
+          className="flex h-12 items-center gap-2 whitespace-nowrap border-2 border-[#111827] bg-[#FFD600] px-4 text-[#111827] shadow-[4px_4px_0px_#111827] transition-all hover:-translate-y-1 hover:shadow-[5px_5px_0px_#111827] sm:h-14 sm:gap-3 sm:px-5"
         >
-          <Terminal size={23} />
-          <span className="font-mono text-sm font-bold">Ask my terminal</span>
+          <Terminal size={21} />
+          <span className="font-mono text-xs font-bold sm:text-sm">
+            Ask my terminal
+          </span>
         </button>
       ) : (
         <section
           aria-label="Interactive portfolio terminal"
-          className="flex h-[min(600px,calc(100dvh-6rem))] w-[min(420px,calc(100vw-2.5rem))] flex-col overflow-hidden border-2 border-[#111827] bg-[#111827] shadow-[6px_6px_0px_#FFD600]"
+          className="flex h-[min(560px,calc(100dvh-5rem))] w-[min(420px,calc(100vw-1.5rem))] min-w-0 flex-col overflow-hidden border-2 border-[#111827] bg-[#111827] shadow-[4px_4px_0px_#FFD600] sm:h-[min(600px,calc(100dvh-6rem))] sm:shadow-[6px_6px_0px_#FFD600]"
         >
-          <header className="flex shrink-0 items-center justify-between border-b border-gray-700 bg-[#1F2937] px-4 py-3">
-            <div className="flex items-center gap-2">
-              <Terminal size={17} className="text-[#FFD600]" />
-              <span className="font-mono text-xs font-bold text-white">
-                min-khant-kyaw@portfolio
+          {/* Terminal header */}
+          <header className="flex shrink-0 items-center justify-between gap-2 border-b border-gray-700 bg-[#1F2937] px-3 py-3 sm:px-4">
+            <div className="flex min-w-0 items-center gap-2">
+              <Terminal
+                size={17}
+                className="shrink-0 text-[#FFD600]"
+              />
+
+              <span className="truncate font-mono text-[11px] font-bold text-white sm:text-xs">
+                min-khant@portfolio
               </span>
-              <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+
+              <span
+                aria-label="Online"
+                className="h-2 w-2 shrink-0 rounded-full bg-[#22C55E]"
+              />
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Minimize terminal"
-                className="p-1.5 text-gray-300 transition-colors hover:bg-gray-700 hover:text-white"
+                className="p-2 text-gray-300 transition-colors hover:bg-gray-700 hover:text-white"
               >
                 <Minus size={17} />
               </button>
+
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close terminal"
-                className="p-1.5 text-gray-300 transition-colors hover:bg-red-500 hover:text-white"
+                className="p-2 text-gray-300 transition-colors hover:bg-red-500 hover:text-white"
               >
                 <X size={17} />
               </button>
             </div>
           </header>
+
+          {/* Terminal output */}
           <div
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 font-mono text-xs leading-6 text-gray-300 sm:text-[13px]"
+            ref={outputRef}
+            className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-3 py-4 font-mono text-[11px] leading-6 text-gray-300 sm:px-4 sm:text-[13px]"
             aria-live="polite"
             onWheel={(event) => event.stopPropagation()}
             onTouchMove={(event) => event.stopPropagation()}
           >
-            <p className="text-[#FFD600]">Welcome to my lovely terminal!</p>
-            <p className="mt-1">Explore my background, skills, and projects.</p>
+            <p className="text-[#FFD600]">
+              Welcome to my lovely terminal!
+            </p>
+
+            <p className="mt-1">
+              Explore my background, skills, and projects.
+            </p>
+
             <p className="mt-2">
-              Type <span className="font-bold text-white">help</span> to get
-              started.
+              Type{" "}
+              <span className="font-bold text-white">help</span>{" "}
+              to get started.
             </p>
 
             {entries.map((entry, index) => (
-              <div key={`${entry.command}-${index}`} className="mt-5">
+              <div
+                key={`${entry.command}-${index}`}
+                className="mt-5"
+              >
                 <p className="break-all text-[#FFD600]">
-                  <span className="text-[#22C55E]">visitor@portfolio</span>
+                  <span className="text-[#22C55E]">
+                    visitor@portfolio
+                  </span>
                   <span className="text-gray-400">:~$ </span>
                   {entry.command}
                 </p>
@@ -277,7 +312,7 @@ function PortfolioTerminal() {
                         line.startsWith("▸") ||
                         line === "TECHNICAL SKILLS" ||
                         line === "MY PROJECTS" ||
-                        line === "EXPERIENCE" ||
+                        line === "MY EXPERIENCE" ||
                         line === "EDUCATION" ||
                         line === "LET'S CONNECT"
                           ? "font-bold text-[#FFD600]"
@@ -290,17 +325,17 @@ function PortfolioTerminal() {
                 </div>
               </div>
             ))}
-
-            <div ref={outputEndRef} />
           </div>
 
+          {/* Command input */}
           <form
             onSubmit={handleSubmit}
-            className="flex shrink-0 items-center gap-2 border-t border-gray-700 bg-[#1F2937] px-4 py-3"
+            className="flex shrink-0 items-center gap-2 border-t border-gray-700 bg-[#1F2937] px-3 py-3 sm:px-4"
           >
             <span className="shrink-0 font-mono text-xs font-bold text-[#22C55E]">
               $
             </span>
+
             <input
               ref={inputRef}
               value={input}
@@ -308,11 +343,15 @@ function PortfolioTerminal() {
               onKeyDown={handleKeyDown}
               aria-label="Enter a terminal command"
               autoComplete="off"
+              autoCapitalize="none"
               spellCheck={false}
               placeholder="Type a command..."
-              className="min-w-0 flex-1 bg-transparent font-mono text-xs text-white outline-none placeholder:text-gray-500 sm:text-[13px]"
+              className="min-h-8 min-w-0 flex-1 bg-transparent font-mono text-xs text-white outline-none placeholder:text-gray-500 sm:text-[13px]"
             />
-            <span className="font-mono text-[10px] text-gray-500">ENTER ↵</span>
+
+            <span className="hidden shrink-0 font-mono text-[10px] text-gray-500 sm:inline">
+              ENTER ↵
+            </span>
           </form>
         </section>
       )}
