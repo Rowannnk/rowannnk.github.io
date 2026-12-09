@@ -1,152 +1,10 @@
-import { ArrowUpRight, GitBranch, FolderGit2 } from "lucide-react";
+import { ArrowUpRight, FolderGit2 } from "lucide-react";
 import useGsapReveal from "@/hooks/useGsapReveal";
 import ScrollTextReveal from "@/components/animations/ScrollTextReveal";
 import { useEffect } from "react";
 import gsap from "gsap";
-
-const projects = [
-  {
-    number: "01",
-    name: "DigitalPM",
-    category: "Learning Management Platform",
-    description:
-      "A production-focused learning platform with course management, instructor workflows, learner enrollment, payments, and points-based access.",
-    technologies: ["Laravel", "React", "TypeScript", "PostgreSQL", "Inertia"],
-    color: "bg-[#FFD600]",
-    featured: true,
-    github: "",
-    demo: "",
-    images: [
-      {
-        src: "/images/projects/digitalpm/dashboard.png",
-        label: "Dashboard",
-        type: "Web",
-      },
-    ],
-  },
-  {
-    number: "02",
-    name: "Reward System",
-    category: "Web Application",
-    description:
-      "A web-based application built with a modern frontend and backend architecture, focusing on delivering a functional and maintainable system.",
-    technologies: ["Laravel", "Vue.js"],
-    color: "bg-[#2563EB]",
-    featured: false,
-    github: "",
-    demo: "",
-    images: [
-      {
-        src: "/images/projects/reward-system/dashboard.png",
-        label: "Dashboard",
-        type: "Web",
-      },
-    ],
-  },
-  {
-    number: "03",
-    name: "Wildlife Hub",
-    category: "Wildlife Platform",
-    description:
-      "A wildlife-focused digital platform designed to bring wildlife information and conservation awareness together through an engaging web experience, with an emphasis on accessible content and modern interface design.",
-    technologies: ["Next.js", "React", "TypeScript"],
-    color: "bg-[#FFD600]",
-    featured: false,
-    github: "",
-    demo: "",
-    images: [
-      {
-        src: "/images/projects/wildlifehub/dashboard.png",
-        label: "Dashboard",
-        type: "Web",
-      },
-    ],
-  },
-  {
-    number: "04",
-    name: "Snap & Go",
-    category: "iOS Application",
-    description:
-      "A gamified campus exploration application that combines location-based discovery, navigation, team challenges, and leaderboards. Integrates machine learning capabilities to enhance interactive experiences, supported by a dedicated backend.",
-    technologies: [
-      "SwiftUI",
-      "ML Kit",
-      "Core ML",
-      "NestJS",
-      "Location Services",
-      "Gamification",
-    ],
-    color: "bg-[#2563EB]",
-    featured: false,
-    github: "",
-    demo: "",
-    images: [
-      {
-        src: "/images/projects/snap-and-go/snap-go-home.png",
-        label: "Home",
-        type: "mobile",
-      },
-      {
-        src: "/images/projects/snap-and-go/snap-go-map.png",
-        label: "Map",
-        type: "mobile",
-      },
-      {
-        src: "/images/projects/snap-and-go/snap-go-leader-board.png",
-        label: "Leaderboard",
-        type: "mobile",
-      },
-    ],
-  },
-  {
-    number: "05",
-    name: "MCG Care Myanmar",
-    category: "Automated Booking Application",
-    description:
-      "A service booking platform that connects customers with technicians through an iOS application. Features automated technician assignment, service and product management, and an administration dashboard for managing booking operations.",
-    technologies: ["SwiftUI", "React.js", "NestJS", "AWS", "REST API"],
-    color: "bg-[#FFD600]",
-    featured: false,
-    github: "",
-    demo: "",
-    images: [
-      {
-        src: "/images/projects/mcg-care/mcg-care-home.png",
-        label: "Home",
-        type: "mobile",
-      },
-      {
-        src: "/images/projects/mcg-care/mcg-care-products.png",
-        label: "Products",
-        type: "mobile",
-      },
-      {
-        src: "/images/projects/mcg-care/mcg-care-booking.png",
-        label: "Booking",
-        type: "mobile",
-      },
-    ],
-  },
-  {
-    number: "06",
-    name: "FoodLoop",
-    category: "Food & Sustainability",
-    description:
-      "A food-sharing web application designed to reduce food waste by connecting people with surplus food. Features a dashboard-driven experience for managing food listings, sharing available resources, and supporting more sustainable food consumption.",
-    technologies: ["Laravel", "PHP", "Blade", "SQLite"],
-    color: "bg-[#2563EB]",
-    featured: false,
-    github: "",
-    demo: "",
-    images: [
-      {
-        src: "/images/projects/food-loop/dashboard.png",
-        label: "Dashboard",
-        type: "Web",
-      },
-    ],
-  },
-];
+import { Link } from "react-router-dom";
+import { projects } from "@/data/projects";
 
 function Projects() {
   const sectionRef = useGsapReveal();
@@ -278,14 +136,14 @@ function Projects() {
               >
                 {/* Project visual panel */}
                 <div
-                  className={`relative flex min-h-64 items-center justify-center overflow-hidden border-b-2 border-[#111827] p-8 lg:min-h-[400px] lg:border-b-0 lg:border-r-2 ${project.color}`}
+                  className={`relative flex min-h-64 items-center justify-center overflow-hidden border-b-2 border-[#111827] p-8 lg:min-h-[400px] lg:border-b-0 lg:border-r-2 ${project.color === "yellow" ? "bg-[#FFD600]" : "bg-[#2563EB]"}`}
                 >
                   <span className="absolute left-5 top-5 z-10 font-mono text-xs font-bold text-[#111827]">
                     PROJECT / {project.number}
                   </span>
 
                   {project.images.length > 0 ? (
-                    project.images.some((image) => image.type === "Web") ? (
+                    project.images.some((image) => image.type === "web") ? (
                       <div className="relative w-full pt-8">
                         {project.images.map((image) => (
                           <figure
@@ -354,7 +212,7 @@ function Projects() {
                       <span className="font-mono text-xs font-bold uppercase tracking-widest text-gray-400">
                         Featured project / {project.number}
                       </span>
-                      {project.featured && (
+                      {project.slug === "digitalpm" && (
                         <span className="border-2 border-[#111827] bg-[#FFD600] px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#111827]">
                           Featured
                         </span>
@@ -382,36 +240,14 @@ function Projects() {
                     </div>
                   </div>
 
-                  <div className="mt-9 flex flex-wrap gap-3">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 border-2 border-[#111827] bg-white px-4 py-3 text-sm font-bold shadow-[3px_3px_0px_#111827] transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
-                      >
-                        <GitBranch size={17} /> GitHub
-                        <ArrowUpRight size={15} />
-                      </a>
-                    )}
-
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 border-2 border-[#111827] bg-[#2563EB] px-4 py-3 text-sm font-bold text-white shadow-[3px_3px_0px_#111827] transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
-                      >
-                        Live Demo
-                        <ArrowUpRight size={15} />
-                      </a>
-                    )}
-
-                    {!project.github && !project.demo && (
-                      <span className="font-mono text-xs font-semibold text-gray-400">
-                        Links coming soon
-                      </span>
-                    )}
+                  <div className="mt-9">
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-2 border-2 border-[#111827] bg-[#FFD600] px-4 py-3 text-sm font-bold text-[#111827] shadow-[3px_3px_0px_#111827] transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+                    >
+                      View project details
+                      <ArrowUpRight size={17} />
+                    </Link>
                   </div>
                 </div>
               </div>

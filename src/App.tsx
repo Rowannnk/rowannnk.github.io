@@ -15,6 +15,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ProjectsPage from "@/pages/ProjectsPage";
 import ExperiencePage from "@/pages/ExperiencePage";
 import ExperienceTeaser from "@/components/sections/ExperienceTeaser";
+import ProjectDetailPage from "@/pages/ProjectDetailPage";
 
 function HomePage() {
   return (
@@ -70,6 +71,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:slug" element={<ProjectDetailPage />} />
         <Route path="/experience" element={<ExperiencePage />} />
       </Routes>
 
